@@ -1,6 +1,15 @@
 class RecipesController < ApplicationController
   def index
-    @recipes = Recipe.order(ratings: :desc, title: :asc)
+    results_per_page = 20
+
+    scope = if params[:q].present?
+      ingredient_list = params[:q].split(",").map(&:strip)
+      Recipe.ranked_by_ingredients(ingredient_list)
+    else
+      Recipe.order(ratings: :desc, title: :asc)
+    end
+
+    @recipes = scope.page(params[:page]).per(results_per_page)
   end
 
   def show

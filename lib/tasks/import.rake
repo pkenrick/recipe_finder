@@ -14,7 +14,7 @@ namespace :data do
     created, updated, skipped = 0, 0, 0
 
     start = Time.now
-    data.first(10).each_with_index do |r, i| # TODO: expand this to all recipes - just using first 10 for testing
+    data.each_with_index do |r, i|
       title  = r["title"].to_s.strip
       author = r["author"].to_s.strip.presence
 

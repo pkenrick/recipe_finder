@@ -21,7 +21,7 @@ module IngredientNormalizer
     }ix
   UNIT_REGEX = /(?:#{UNITS.join('|')})\b/i
   FORM_REGEX = /(?:#{FORM.join('|')})\b/i
-  TRIVIAL_WORDS_REGEX = /(?:#{TRIVIAL_WORDS.join('|')})\b/i
+  TRIVIAL_WORDS_REGEX = /\b(?:#{TRIVIAL_WORDS.join('|')})\b/i
 
   def self.normalize(ingredient_text)
     # Step 1: remove quantities (handles "1", "1-2", "1–2", "1 1/2", "1/2", "½", "2.5")
