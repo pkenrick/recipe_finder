@@ -1,0 +1,19 @@
+<div class="container my-4">
+  <%= link_to "← Back", recipes_path, class: "btn btn-link p-0 mb-3" %>
+
+  <h1 class="mb-1"><%= @recipe.title %></h1>
+  <p class="text-muted">
+    <% if @recipe.author.present? %>By <%= @recipe.author %> · <% end %>
+    <% if @recipe.ratings %>⭐ <%= @recipe.ratings %><% end %>
+    <% if @recipe.prep_minutes || @recipe.cook_minutes %>
+      · ⏱ <%= [@recipe.prep_minutes, @recipe.cook_minutes].compact.sum %> min
+    <% end %>
+  </p>
+
+  <h4>Ingredients</h4>
+  <ul>
+    <% @recipe.recipe_ingredients.each do |ri| %>
+      <li><%= ri.ingredient_text %></li>
+    <% end %>
+  </ul>
+</div>
