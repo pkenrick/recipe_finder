@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_08_31_081240) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_31_114609) do
   create_table "ingredients", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
@@ -40,6 +40,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_31_081240) do
     t.integer "cook_minutes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["title", "author"], name: "idx_recipes_on_title_author"
     t.index ["title"], name: "index_recipes_on_title"
   end
 
