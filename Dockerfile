@@ -44,13 +44,17 @@ RUN corepack enable && yarn set version $YARN_VERSION
 
 # Install application gems
 COPY Gemfile Gemfile.lock ./
+
+# Work around Ruby 3.3.3 net-pop bug
+RUN sed -i "/net-pop (0.1.2)/a\      net-protocol" Gemfile.lock
+
 RUN bundle install && \
     rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git && \
     bundle exec bootsnap precompile --gemfile
 
 # Install node modules
-COPY package.json yarn.lock ./
-RUN yarn install --immutable
+# COPY package.json yarn.lock ./
+# RUN yarn install --immutable
 
 # Copy application code
 COPY . .
