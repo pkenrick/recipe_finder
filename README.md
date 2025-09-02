@@ -7,7 +7,7 @@
 
 ## Live demo
 - **URL**: https://recipe-finder-divine-moon-2275.fly.dev/ 
-NOTE: It's a free deployment that goes cold after about 5 mins and sometimes it takes a few pokes to wake it up again - please be patient :)
+__NOTE: It's a free deployment that goes cold after about 5 mins and sometimes it takes a few pokes to wake it up again - please be patient :)__
 
 ## Local Setup
 - **Prerequisites**: Ruby 3.3+, SQLite 3
@@ -25,12 +25,13 @@ bin/rails s
 - `tomato, basil, mozzarella`
 
 ## Design choices and trade-offs
-- **Ranking**: Computes coverage (matched_ingredients / total_ingredients) and orders by coverage DESC, then ratings DESC, then total time ASC.
-- **Ingredient normalization (import)**: Normalizes each ingredient string for matching while preserving the original `ingredient_text` for display.  I've noticed some records that don't normalize properly, but for prototype, it works sufficiently well.
-- **User input normalization during search**: I've reused the ingredient normalizer module to normalize user inputted ingredients.
+- **Ranking**: User sees all results that have a least one matching ingredient, ordered by coverage (a computed attribute by doing matched_ingredients / total_ingredients) DESC, then ratings DESC, then total time ASC.  
+- **Ingredient normalization during import**: I am using my IngredientNormalizer module to normalize each ingredient string for matching while preserving the original `ingredient_text` for display.  I've noticed some records that don't normalize properly, but for prototype, it works sufficiently well.
+- **Ingredient normalization during search**: I've also reused my IngredientNormalizer module to normalize user inputted ingredients.
 - **Pagination**: 20 results per page using Kaminari gem.
 - **Indexes**: Unique index on `ingredients.name`, and an index on `recipes(title, author)` to support dedupe/upsert behavior.
-- **Simplicity**: Server-rendered views with Importmap; old-school bootstrap styling.
+- **Simplicity**: I've implemented a very basic UI: server-rendered views with Importmap and old-school bootstrap styling.
+- **Tests**: As this is a prototype, I've added just a few tests to ensure the key functionality is working: ingredient normalizer, the custom scope on the recipe model, and the request in the recipe controller.
 
 
 ## Potential Improvements
