@@ -7,7 +7,8 @@
 
 ## Live demo
 - **URL**: https://recipe-finder-divine-moon-2275.fly.dev/ 
-__NOTE: It's a free deployment that goes cold after about 5 mins and sometimes it takes a few pokes to wake it up again - please be patient :)__
+
+*NOTE: It's a free deployment that goes cold after about 5 mins and sometimes it takes a few pokes to wake it up again - please be patient :)*
 
 ## Local Setup
 - **Prerequisites**: Ruby 3.3+, SQLite 3
