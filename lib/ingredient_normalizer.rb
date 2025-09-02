@@ -24,76 +24,79 @@ module IngredientNormalizer
   TRIVIAL_WORDS_REGEX = /\b(?:#{TRIVIAL_WORDS.join('|')})\b/i
 
   def self.normalize(input)
-    s = input.to_s.dup
-    normalize!(s)
+    s = input.to_s
+
+    # Step 1: remove quantities (handles "1", "1-2", "1–2", "1 1/2", "1/2", "½", "2.5")
+    s = strip_quantities(s)
+
+    # Step 2: remove units
+    s = strip_units(s)
+
+    # Step 3: remove form
+    s = strip_form(s)
+
+    # Step 4: remove everything in parentheses
+    s = strip_parentheses(s)
+
+    # Step 5: remove trivial words
+    s = strip_trivial_words(s)
+
+    # Step 6: final tidy up
+    s = s.downcase
+    s = s.gsub(/\s+/, " ")
+    s = s.strip
+    s = s.gsub(/\A[[:punct:]\s]+|[[:punct:]\s]+\z/, "")
+
     s
   end
 
-  def self.normalize!(ingredient_text)
-    # Step 1: remove quantities (handles "1", "1-2", "1–2", "1 1/2", "1/2", "½", "2.5")
-    strip_quantities(ingredient_text)
-
-    # Step 2: remove units
-    strip_units(ingredient_text)
-
-    # Step 3: remove form
-    strip_form(ingredient_text)
-
-    # Step 4: remove everything in parentheses
-    strip_parentheses(ingredient_text)
-
-    # Step 5: remove trivial words
-    strip_trivial_words(ingredient_text)
-
-    # Step 6: final tidy up
-    ingredient_text.downcase!
-    ingredient_text.gsub!(/\s+/, " ")
-    ingredient_text.strip!
-    ingredient_text.gsub!(/\A[[:punct:]\s]+|[[:punct:]\s]+\z/, "") 
-
-    # Step 7: Return result (fallback to original string if substitution worked "too well"
-    ingredient_text.empty? ? ingredient_text.downcase.strip : ingredient_text
-  end
-
   def self.strip_quantities(s)
+    out = s.dup
     loop do
-      before = s.dup
-      s.sub!(QTY_REGEX, "")
-      s.strip!
-      break if s == before
+      new_out = out.sub(QTY_REGEX, "")
+      new_out = new_out.strip
+      break if new_out == out
+      out = new_out
     end
+    out
   end
 
   def self.strip_units(s)
+    out = s.dup
     loop do
-      before = s.dup
-      s.sub!(UNIT_REGEX, "")
-      s.strip!
-      break if s == before
+      new_out = out.sub(UNIT_REGEX, "")
+      new_out = new_out.strip
+      break if new_out == out
+      out = new_out
     end
+    out
   end
 
   def self.strip_parentheses(s)
-    s.gsub!(/\([^)]*\)/, " ")
-    s.squeeze!(" ")
-    s.strip!
+    out = s.gsub(/\([^)]*\)/, " ")
+    out = out.squeeze(" ")
+    out.strip
   end
 
   def self.strip_form(s)
+    out = s.dup
     loop do
-      before = s.dup
-      s.sub!(FORM_REGEX, "")
-      s.strip!
-      break if s == before
+      new_out = out.sub(FORM_REGEX, "")
+      new_out = new_out.strip
+      break if new_out == out
+      out = new_out
     end
+    out
   end
 
   def self.strip_trivial_words(s)
+    out = s.dup
     loop do
-      before = s.dup
-      s.sub!(TRIVIAL_WORDS_REGEX, "")
-      s.strip!
-      break if s == before
+      new_out = out.sub(TRIVIAL_WORDS_REGEX, "")
+      new_out = new_out.strip
+      break if new_out == out
+      out = new_out
     end
+    out
   end
 end

@@ -66,5 +66,5 @@ end
 
 gem "dockerfile-rails", ">= 1.7", :group => :development
 
-gem "net-pop", "~> 0.1.2"
-gem "net-protocol", "~> 0.2.2"
+gem "net-pop", "= 0.1.2"
+gem "net-protocol", "= 0.2.2"

@@ -35,7 +35,7 @@ namespace :data do
         created += 1
       elsif recipe.changed?
         recipe.save!
-        created += 1
+        updated += 1
       else
         skipped += 1
       end
@@ -43,9 +43,10 @@ namespace :data do
       # --- Create Ingredient records and RecipeIngredient records linking ingregients to recipe ---
 
       (r["ingredients"] || []).each do |i|
-        original_ingredient_text = i.dup
-        normalized_ingredient_text = IngredientNormalizer.normalize(i)
-        ingredient = Ingredient.find_or_create_by(name: normalized_ingredient_text)
+        original_ingredient_text = i.to_s.dup
+        normalized_name = IngredientNormalizer.normalize(i)
+        next if normalized_name.blank?
+        ingredient = Ingredient.find_or_create_by(name: normalized_name)
 
         RecipeIngredient.find_or_create_by(recipe: recipe, ingredient: ingredient, ingredient_text: original_ingredient_text)
       end
