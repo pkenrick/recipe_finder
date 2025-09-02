@@ -18,15 +18,15 @@ class RecipeTest < ActiveSupport::TestCase
     RecipeIngredient.create!(recipe: r2, ingredient: egg,   ingredient_text: "2 eggs")
 
     # Search for flour,egg → r1 coverage=2/3≈0.66; r2 coverage=1/1=1.0 → r2 first
-    results = Recipe.ranked_by_ingredients(["flour", "egg"]).to_a
+    results = Recipe.ranked_by_ingredients([ "flour", "egg" ]).to_a
 
-    assert_equal [r2, r1], results.to_a
+    assert_equal [ r2, r1 ], results.to_a
 
     # If both have same coverage, break ties by ratings desc
     r3 = Recipe.create!(title: "Eggs on Toast", author: "C", ratings: 5.0)
     RecipeIngredient.create!(recipe: r3, ingredient: egg, ingredient_text: "1 egg")
 
-    results = Recipe.ranked_by_ingredients(["egg"]).to_a
-    assert_equal r3.id, results.first.id
+    results = Recipe.ranked_by_ingredients([ "egg" ]).to_a
+    assert_equal r3, results.first
   end
 end

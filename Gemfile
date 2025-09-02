@@ -56,6 +56,8 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+
+  gem "dockerfile-rails", ">= 1.7"
 end
 
 group :test do
@@ -63,8 +65,6 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
-
-gem "dockerfile-rails", ">= 1.7", :group => :development
 
 gem "net-pop", "= 0.1.2"
 gem "net-protocol", "= 0.2.2"

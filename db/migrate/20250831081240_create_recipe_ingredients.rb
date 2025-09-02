@@ -6,9 +6,8 @@ class CreateRecipeIngredients < ActiveRecord::Migration[8.0]
       t.string :ingredient_text
 
       t.timestamps
-
     end
-    
-    add_index :recipe_ingredients, [:recipe_id, :ingredient_id, :ingredient_text], unique: true, name: "idx_recipe_ings_unique_triplet"
+
+    add_index :recipe_ingredients, [ :recipe_id, :ingredient_id, :ingredient_text ], unique: true, name: "idx_recipe_ings_unique_triplet"
   end
 end

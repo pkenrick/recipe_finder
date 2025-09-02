@@ -3,7 +3,7 @@
 
 namespace :data do
   desc "Import recipes from db/data/recipes-en.json"
-  task :import => :environment do
+  task import: :environment do
     file_path = Rails.root.join("db/data/recipes-en.json")
     file = File.read(file_path)
 
@@ -29,7 +29,7 @@ namespace :data do
         prep_minutes: r["prep_time"],
         ratings: r["ratings"],
       )
-      
+
       if recipe.new_record?
         recipe.save!
         created += 1
@@ -50,7 +50,7 @@ namespace :data do
 
         RecipeIngredient.find_or_create_by(recipe: recipe, ingredient: ingredient, ingredient_text: original_ingredient_text)
       end
-      
+
       puts "  Imported #{i + 1}/#{data.size}"
     rescue => e
       warn "Error on recipe #{title.inspect}: #{e.class} #{e.message}"

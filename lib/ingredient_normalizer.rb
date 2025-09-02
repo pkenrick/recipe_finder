@@ -1,5 +1,5 @@
 module IngredientNormalizer
-  FRACTIONS = '¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞'
+  FRACTIONS = "¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞"
   UNITS = %w[
     cup cups tablespoon tablespoons teaspoon teaspoons package packages can cans bottle bottles
     ounce ounces oz slice slices

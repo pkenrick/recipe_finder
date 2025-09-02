@@ -5,7 +5,7 @@ class CreateIngredients < ActiveRecord::Migration[8.0]
 
       t.timestamps
     end
-    
+
     add_index :ingredients, :name, unique: true
   end
 end

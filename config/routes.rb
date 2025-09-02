@@ -13,5 +13,5 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   root "recipes#index"
-  resources :recipes, only: [:index, :show]
+  resources :recipes, only: [ :index, :show ]
 end

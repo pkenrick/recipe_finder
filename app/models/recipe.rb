@@ -8,7 +8,7 @@ class Recipe < ApplicationRecord
 
   scope :ranked_by_ingredients, ->(names) {
     # Safely interpolate the list once into the CASE expressions
-    in_list = ApplicationRecord.send(:sanitize_sql_array, ["IN (?)", names]) # => "IN ('flour','milk','egg')"
+    in_list = ApplicationRecord.send(:sanitize_sql_array, [ "IN (?)", names ]) # => "IN ('flour','milk','egg')"
 
     match_count_sql = "COUNT(DISTINCT CASE WHEN ingredients.name #{in_list} THEN ingredients.id END)"
     total_count_sql = "COUNT(DISTINCT recipe_ingredients.ingredient_id)"
