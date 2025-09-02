@@ -44,8 +44,8 @@ namespace :data do
 
       (r["ingredients"] || []).each do |i|
         original_ingredient_text = i.dup
-        IngredientNormalizer.normalize(i)
-        ingredient = Ingredient.find_or_create_by(name: i)
+        normalized_ingredient_text = IngredientNormalizer.normalize(i)
+        ingredient = Ingredient.find_or_create_by(name: normalized_ingredient_text)
 
         RecipeIngredient.find_or_create_by(recipe: recipe, ingredient: ingredient, ingredient_text: original_ingredient_text)
       end

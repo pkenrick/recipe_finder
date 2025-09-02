@@ -3,7 +3,7 @@
 
   <%= form_with url: recipes_path, method: :get, local: true, class: "mb-4" do |f| %>
     <div class="input-group">
-      <%= f.text_field :q, value: params[:q], class: "form-control", placeholder: "Search recipes..." %>
+      <%= f.text_field :q, value: params[:q], class: "form-control", placeholder: "Search recipes... (enter a comma separated list of ingredients)" %>
       <button class="btn btn-primary" type="submit">Search</button>
     </div>
   <% end %>
@@ -26,10 +26,17 @@
             </h5>
 
             <div class="small text-muted">
-              <% if r.ratings.present? %>⭐ <%= r.ratings %><% end %>
+              <% if @searched %>
+                <% if r.coverage.present? %>
+                  🍳 <%= number_to_percentage(r.coverage * 100, precision: 0) %>
+                  (<%= r.match_ings %>/<%= r.total_ings %> ingredients available) · 
+                <% end %>
+              <% end %>
+              <% if r.ratings.present? %> ⭐ <%= r.ratings %><% end %>
+
               <% if r.prep_minutes || r.cook_minutes %>
                 <% total_minutes = [r.prep_minutes, r.cook_minutes].compact.sum %>
-                <% if r.ratings.present? && total_minutes > 0 %> · <% end %>
+                <% if (r.ratings.present? || r.coverage.present?) && total_minutes > 0 %> · <% end %>
                 ⏱ <%= total_minutes %> min
               <% end %>
             </div>
