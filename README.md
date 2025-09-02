@@ -39,6 +39,12 @@ bin/rails s
 - **Performance**: If our recipe dataset gets big, fetching relevant recipes in the deeper pages (i.e. a bigger "offset") might become slow using the current scope.  There is another option: "key pagination" which is more complex but doesn't use an offset.
 - **User Experience**: If I had some more time I would implement a "multi-select" on the search input.  This would give the user instant feedback as to whether their ingredient was valid (i.e. in our database).
 
+
+
+============ Original Brief Below ============
+
+
+
 # Problem statement
 
 ### _It's dinner time!_ Create an application that helps users find the most relevant recipes that they can prepare with the ingredients that they have at home
