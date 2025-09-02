@@ -6,9 +6,10 @@
 - **Recipe details**: Open a recipe to view details and its original ingredient list.
 
 ## Live demo
-- **URL**: https://recipe-finder-divine-moon-2275.fly.dev/ # It's a free deployment that goes cold after about 5 mins and sometimes it takes a few pokes to wake it up again - please be patient :)
+- **URL**: https://recipe-finder-divine-moon-2275.fly.dev/ 
+NOTE: It's a free deployment that goes cold after about 5 mins and sometimes it takes a few pokes to wake it up again - please be patient :)
 
-## Getting started (local)
+## Local Setup
 - **Prerequisites**: Ruby 3.3+, SQLite 3
 - **Setup**:
 ```bash
@@ -24,8 +25,8 @@ bin/rails s
 - `tomato, basil, mozzarella`
 
 ## Design choices and trade-offs
-- **Ranking**: Computes coverage = matched_ingredients / total_ingredients and orders by coverage DESC, then ratings DESC, then total time ASC.
-- **Ingredient normalization (import)**: Normalizes each ingredient string for matching while preserving the original `ingredient_text` for display.  I've noticed some cases that don't get normalize properly, but for an MVP, it works sufficiently well.
+- **Ranking**: Computes coverage (matched_ingredients / total_ingredients) and orders by coverage DESC, then ratings DESC, then total time ASC.
+- **Ingredient normalization (import)**: Normalizes each ingredient string for matching while preserving the original `ingredient_text` for display.  I've noticed some records that don't normalize properly, but for prototype, it works sufficiently well.
 - **User input normalization during search**: I've reused the ingredient normalizer module to normalize user inputted ingredients.
 - **Pagination**: 20 results per page using Kaminari gem.
 - **Indexes**: Unique index on `ingredients.name`, and an index on `recipes(title, author)` to support dedupe/upsert behavior.
