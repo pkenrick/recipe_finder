@@ -45,8 +45,11 @@ RUN corepack enable && yarn set version $YARN_VERSION
 # Install application gems
 COPY Gemfile Gemfile.lock ./
 
-# Work around Ruby 3.3.3 net-pop bug
-RUN sed -i "/net-pop (0.1.2)/a\      net-protocol" Gemfile.lock
+ARG BUNDLER_VERSION=2.7.1
+RUN gem install bundler -v "$BUNDLER_VERSION" \
+ && bundle config set deployment true \
+ && bundle config set path /usr/local/bundle \
+ && bundle install --jobs 4
 
 RUN bundle install && \
     rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git && \
