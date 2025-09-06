@@ -51,7 +51,7 @@ namespace :data do
         RecipeIngredient.find_or_create_by(recipe: recipe, ingredient: ingredient, ingredient_text: original_ingredient_text)
       end
 
-      puts "  Imported #{i + 1}/#{data.size}"
+      puts "  Imported #{i + 1}/#{data.size}" if i % 100 == 0
     rescue => e
       warn "Error on recipe #{title.inspect}: #{e.class} #{e.message}"
     end
